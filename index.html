@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Sameer Vohra — AI/ML Engineer</title>
+  <meta name="description" content="AI/ML Engineer in Noida, India.">
+  <link rel="icon" href="data:,">
+  <script>
+    (() => {
+      let theme;
+      try {
+        const saved = localStorage.getItem("profile-card-theme");
+        theme = saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    /* CSS: theme tokens, layout, and interaction states */
+    :root {
+      color-scheme: light;
+      --page: #F6F5F2;
+      --card: #FFFFFF;
+      --text-primary: #14161A;
+      --text-secondary: #4A505C;
+      --text-muted: #6B7280;
+      --border: #E4E2DC;
+      --accent: #4338CA;
+      --hover: #F0EFFD;
+      --focus-ring: #4338CA;
+      --shadow: 0 16px 44px rgb(20 22 26 / 8%);
+      --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #0F1115;
+      --card: #171A21;
+      --text-primary: #E8EAEE;
+      --text-secondary: #B4BAC6;
+      --text-muted: #8B93A1;
+      --border: #262B35;
+      --accent: #8B93FF;
+      --hover: #222638;
+      --focus-ring: #A6ACFF;
+      --shadow: 0 18px 54px rgb(0 0 0 / 28%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: var(--page);
+      color: var(--text-primary);
+      font: 400 1rem/1.5 var(--sans);
+    }
+
+    .profile-card {
+      width: min(100%, 440px);
+      padding: 24px;
+      overflow-wrap: anywhere;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .monogram {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text-secondary);
+      font: 600 .875rem/1 var(--mono);
+      letter-spacing: .04em;
+    }
+
+    .theme-toggle {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .theme-toggle svg { width: 19px; height: 19px; }
+    .theme-toggle .sun-icon { display: none; }
+    :root[data-theme="dark"] .theme-toggle .sun-icon { display: block; }
+    :root[data-theme="dark"] .theme-toggle .moon-icon { display: none; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2.25rem);
+      font-weight: 650;
+      line-height: 1.16;
+      letter-spacing: -.045em;
+    }
+
+    .role {
+      margin: 8px 0 0;
+      color: var(--text-secondary);
+      font-weight: 550;
+    }
+
+    .location {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: .875rem;
+    }
+
+    .bio {
+      margin: 20px 0 0;
+      color: var(--text-secondary);
+    }
+
+    .divider {
+      height: 1px;
+      margin: 24px 0 20px;
+      border: 0;
+      background: var(--border);
+    }
+
+    .section-label {
+      margin: 0 0 12px;
+      color: var(--text-muted);
+      font: 600 .75rem/1.4 var(--mono);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skill-button {
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font: 550 .875rem/1.3 var(--sans);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    @media (hover: hover) {
+      .skill-button:hover, .theme-toggle:hover {
+        border-color: var(--accent);
+        background-color: var(--hover);
+      }
+    }
+
+    .skill-button:active, .theme-toggle:active { background-color: var(--hover); }
+
+    .skill-button[aria-expanded="true"] {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--hover);
+    }
+
+    .detail-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      padding-top: 0;
+    }
+
+    .detail-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      padding-top: 12px;
+    }
+
+    .detail-inner { min-height: 0; overflow: hidden; }
+
+    .detail-copy {
+      margin: 0;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-secondary);
+      font-size: .875rem;
+      line-height: 1.55;
+    }
+
+    .links {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+      font-size: .875rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      text-underline-offset: 3px;
+    }
+
+    .links a { min-height: 44px; display: inline-flex; align-items: center; }
+
+    a:hover { text-decoration: underline; }
+
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .theme-ready,
+    .theme-ready * {
+      transition-property: color, background-color, border-color, box-shadow, opacity, grid-template-rows, padding-top;
+      transition-duration: 170ms;
+      transition-timing-function: ease;
+    }
+
+    @media (max-width: 360px) {
+      body { padding: 16px 12px; }
+      .profile-card { padding: 20px; }
+      .skill-list { gap: 6px; }
+      .skill-button { padding-inline: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .theme-ready, .theme-ready * { transition-duration: 0ms; }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile-card" aria-labelledby="profile-name">
+    <div class="card-topline">
+      <div class="monogram" id="monogram" aria-hidden="true">SV</div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <header>
+      <h1 id="profile-name"></h1>
+      <p class="role" id="profile-role"></p>
+      <p class="location" id="profile-location"></p>
+      <p class="bio" id="profile-bio"></p>
+    </header>
+
+    <hr class="divider">
+
+    <section aria-labelledby="skills-heading">
+      <h2 class="section-label" id="skills-heading">Core skills</h2>
+      <ul class="skill-list" id="skill-list"></ul>
+      <div class="detail-panel" id="skill-detail" aria-live="polite">
+        <div class="detail-inner"><p class="detail-copy" id="skill-detail-copy"></p></div>
+      </div>
+    </section>
+
+    <nav class="links" id="profile-links" aria-label="Profile links"></nav>
+  </main>
+
+  <script>
+    /* JavaScript: profile data and accessible interactions */
+    (() => {
+      const PROFILE = {
+        name: "Sameer Vohra",
+        initials: "SV",
+        role: "AI/ML Engineer",
+        location: "Noida, India",
+        bio: "Building production RAG systems and LLM agents, with a focus on backend engineering and debugging live systems.",
+        skills: [
+          { name: "RAG Systems", detail: "Built a production RAG pipeline with Docling ingestion, dense and sparse embeddings, and Qdrant search for a live HR platform." },
+          { name: "LLM Agents", detail: "Designed a LangGraph agent with Redis-backed memory and 10+ tools covering scheduling, email automation, SQL retrieval and document generation." },
+          { name: "Python Backend", detail: "Python, FastAPI and Django backends with PostgreSQL, Redis, Celery and Docker; fixed 6+ production defects in a Django HR portal." }
+        ],
+        links: [
+          { label: "GitHub", url: "https://github.com/sameervohra404" },
+          { label: "LinkedIn", url: "https://www.linkedin.com/in/sameervohra7" }
+        ]
+      };
+      const STORAGE_KEY = "profile-card-theme";
+      const systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+      const getSystemTheme = () => systemThemeQuery.matches ? "dark" : "light";
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("theme-toggle");
+      const skillList = document.getElementById("skill-list");
+      const detailPanel = document.getElementById("skill-detail");
+      const detailCopy = document.getElementById("skill-detail-copy");
+      let activeSkill = -1;
+
+      document.getElementById("monogram").textContent = PROFILE.initials;
+      document.getElementById("profile-name").textContent = PROFILE.name;
+      document.getElementById("profile-role").textContent = PROFILE.role;
+      document.getElementById("profile-location").textContent = PROFILE.location;
+      document.getElementById("profile-bio").textContent = PROFILE.bio;
+
+      PROFILE.skills.forEach((skill, index) => {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.className = "skill-button";
+        button.type = "button";
+        button.textContent = skill.name;
+        button.id = "skill-button-" + index;
+        button.setAttribute("aria-expanded", "false");
+        button.setAttribute("aria-controls", "skill-detail");
+        button.addEventListener("click", () => {
+          activeSkill = activeSkill === index ? -1 : index;
+          renderSkillDetail();
+        });
+        item.append(button);
+        skillList.append(item);
+      });
+
+      PROFILE.links.forEach((link) => {
+        const anchor = document.createElement("a");
+        anchor.textContent = link.label;
+        anchor.href = link.url;
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+        document.getElementById("profile-links").append(anchor);
+      });
+
+      function renderSkillDetail() {
+        const buttons = skillList.querySelectorAll("button");
+        buttons.forEach((button, index) => {
+          button.setAttribute("aria-expanded", String(index === activeSkill));
+        });
+        const isOpen = activeSkill >= 0;
+        detailPanel.classList.toggle("is-open", isOpen);
+        if (isOpen) detailCopy.textContent = PROFILE.skills[activeSkill].detail;
+      }
+
+      skillList.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        const buttons = Array.from(skillList.querySelectorAll("button"));
+        const current = buttons.indexOf(document.activeElement);
+        if (current < 0) return;
+        event.preventDefault();
+        const offset = event.key === "ArrowRight" ? 1 : -1;
+        buttons[(current + offset + buttons.length) % buttons.length].focus();
+      });
+
+      function setTheme(theme, persist) {
+        root.dataset.theme = theme;
+        themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_KEY, theme);
+          } catch {
+            /* Theme remains usable for this page view if storage is unavailable. */
+          }
+        }
+      }
+
+      themeToggle.addEventListener("click", () => {
+        setTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+      });
+
+      systemThemeQuery.addEventListener("change", () => {
+        try {
+          const savedTheme = localStorage.getItem(STORAGE_KEY);
+          if (savedTheme !== "light" && savedTheme !== "dark") {
+            setTheme(getSystemTheme(), false);
+          }
+        } catch {
+          setTheme(getSystemTheme(), false);
+        }
+      });
+
+      setTheme(root.dataset.theme === "dark" ? "dark" : "light", false);
+      requestAnimationFrame(() => root.classList.add("theme-ready"));
+    })();
+  </script>
+</body>
+</html>
